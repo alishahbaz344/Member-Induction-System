@@ -17,6 +17,7 @@
             --secondary: #004E89;
             --accent: #F7B801;
             --success: #2ECC71;
+            --danger: #E74C3C;
             --dark: #1A1A2E;
             --light: #F5F7FA;
             --border: #E0E0E0;
@@ -383,6 +384,164 @@
             margin-bottom: 10px;
         }
         
+        .edit-mode-toggle {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .edit-mode-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .editable-field {
+            border: 2px dashed transparent;
+            padding: 8px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .edit-mode .editable-field {
+            border-color: var(--primary);
+            background: #fff9f0;
+            cursor: text;
+        }
+        
+        .editable-field:hover {
+            background: #f8f9fa;
+        }
+        
+        .edit-mode .editable-field:hover {
+            background: #fff3e0;
+        }
+        
+        .edit-controls {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: #f0f7ff;
+            border-radius: 10px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .edit-mode .edit-controls {
+            display: block;
+        }
+        
+        .add-exercise-btn, .remove-exercise-btn {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            margin: 5px 2px;
+        }
+        
+        .remove-exercise-btn {
+            background: var(--danger);
+        }
+        
+        .add-exercise-btn:hover, .remove-exercise-btn:hover {
+            opacity: 0.8;
+        }
+        
+        .macro-chart {
+            margin: 20px 0;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .macro-chart h4 {
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+        }
+        
+        .macro-bar-container {
+            margin-bottom: 15px;
+        }
+        
+        .macro-bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .macro-bar {
+            height: 30px;
+            background: #f0f0f0;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .macro-bar-fill {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: width 0.5s ease;
+        }
+        
+        .macro-bar-fill.protein {
+            background: linear-gradient(135deg, #FF6B35 0%, #FF8C61 100%);
+        }
+        
+        .macro-bar-fill.carbs {
+            background: linear-gradient(135deg, #667eea 0%, #8a9df7 100%);
+        }
+        
+        .macro-bar-fill.fats {
+            background: linear-gradient(135deg, #F7B801 0%, #f9c74f 100%);
+        }
+        
+        .macro-pie-chart {
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+            position: relative;
+        }
+        
+        .macro-legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        
+        .macro-legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .macro-legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+        
         @media (max-width: 768px) {
             .two-col {
                 grid-template-columns: 1fr;
@@ -424,9 +583,15 @@
         <div id="step1" class="form-section">
             <h2 style="margin-bottom: 30px; color: var(--dark);">Member Information</h2>
             
+            <div class="form-group">
+                <label>Trainer Name *</label>
+                <input type="text" id="trainerName" required placeholder="Your name" 
+                       style="background: linear-gradient(135deg, #fff9f0 0%, #fff3e0 100%); border: 2px solid var(--accent); font-weight: 600;">
+            </div>
+            
             <div class="two-col">
                 <div class="form-group">
-                    <label>Full Name *</label>
+                    <label>Member Full Name *</label>
                     <input type="text" id="memberName" required placeholder="Ali Khan">
                 </div>
                 
@@ -453,12 +618,21 @@
             <div class="two-col">
                 <div class="form-group">
                     <label>Height (cm) *</label>
-                    <input type="number" id="height" required placeholder="175">
+                    <input type="number" id="height" required placeholder="175" oninput="calculateBMI()">
                 </div>
                 
                 <div class="form-group">
                     <label>Weight (kg) *</label>
-                    <input type="number" id="weight" required placeholder="75">
+                    <input type="number" id="weight" required placeholder="75" oninput="calculateBMI()">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>BMI (Auto-calculated)</label>
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <input type="text" id="bmi" readonly placeholder="Will calculate automatically" 
+                           style="background: #f0f0f0; cursor: not-allowed; font-weight: 600; font-size: 1.1rem;">
+                    <div id="bmiCategory" style="padding: 8px 16px; border-radius: 8px; font-weight: 600; font-size: 0.9rem;"></div>
                 </div>
             </div>
             
@@ -565,20 +739,53 @@
 
     <script>
         let memberData = {};
+        let isEditMode = false;
+        let currentPlan = null;
         
+        function calculateBMI() {
+            const height = parseFloat(document.getElementById('height').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+            
+            if (height && weight && height > 0 && weight > 0) {
+                const bmi = (weight / ((height/100) ** 2)).toFixed(1);
+                document.getElementById('bmi').value = bmi;
+                
+                const bmiCat = document.getElementById('bmiCategory');
+                if (bmi < 18.5) {
+                    bmiCat.textContent = 'Underweight';
+                    bmiCat.style.background = '#FFE082';
+                    bmiCat.style.color = '#F57C00';
+                } else if (bmi < 25) {
+                    bmiCat.textContent = 'Normal';
+                    bmiCat.style.background = '#A5D6A7';
+                    bmiCat.style.color = '#2E7D32';
+                } else if (bmi < 30) {
+                    bmiCat.textContent = 'Overweight';
+                    bmiCat.style.background = '#FFAB91';
+                    bmiCat.style.color = '#E64A19';
+                } else {
+                    bmiCat.textContent = 'Obese';
+                    bmiCat.style.background = '#EF9A9A';
+                    bmiCat.style.color = '#C62828';
+                }
+            } else {
+                document.getElementById('bmi').value = '';
+                document.getElementById('bmiCategory').textContent = '';
+            }
+        }
         function goToStep2() {
-            // Validate step 1
+            const trainerName = document.getElementById('trainerName').value;
             const name = document.getElementById('memberName').value;
             const age = document.getElementById('age').value;
             const height = document.getElementById('height').value;
             const weight = document.getElementById('weight').value;
             
-            if (!name || !age || !height || !weight) {
+            if (!trainerName || !name || !age || !height || !weight) {
                 alert('Please fill all required fields');
                 return;
             }
             
-            // Store data
+            memberData.trainerName = trainerName;
             memberData.name = name;
             memberData.age = parseInt(age);
             memberData.height = parseInt(height);
@@ -586,7 +793,6 @@
             memberData.gender = document.querySelector('input[name="gender"]:checked').value;
             memberData.experience = document.querySelector('input[name="experience"]:checked').value;
             
-            // Navigate
             document.getElementById('step1').classList.add('hidden');
             document.getElementById('step2').classList.remove('hidden');
             document.getElementById('step1-indicator').classList.remove('active');
@@ -602,41 +808,31 @@
             document.getElementById('step1-indicator').classList.add('active');
         }
         
-        async function generatePlan() {
-            // Store step 2 data
+        function generatePlan() {
             memberData.goal = document.querySelector('input[name="goal"]:checked').value;
             memberData.workoutDays = parseInt(document.getElementById('workoutDays').value);
             memberData.diet = document.querySelector('input[name="diet"]:checked').value;
             memberData.medical = document.getElementById('medical').value;
             memberData.notes = document.getElementById('notes').value;
+            memberData.bmi = document.getElementById('bmi').value;
             
-            // Navigate to step 3
             document.getElementById('step2').classList.add('hidden');
             document.getElementById('step3').classList.remove('hidden');
             document.getElementById('step2-indicator').classList.remove('active');
             document.getElementById('step2-indicator').classList.add('completed');
             document.getElementById('step3-indicator').classList.add('active');
             
-            // Show loading
             document.getElementById('loading').classList.remove('hidden');
             document.getElementById('planOutput').classList.add('hidden');
             
-            // Generate plan using Claude API
-            try {
-                const plan = await callClaudeAPI(memberData);
-                displayPlan(plan);
-            } catch (error) {
-                console.error('Error:', error);
-                document.getElementById('loading').innerHTML = `
-                    <h3 style="color: red;">Error generating plan</h3>
-                    <p>${error.message}</p>
-                    <button class="btn btn-primary" onclick="generatePlan()">Try Again</button>
-                `;
-            }
+            setTimeout(() => {
+                currentPlan = createPersonalizedPlan(memberData);
+                displayPlan(currentPlan);
+            }, 2000);
         }
         
-        async function callClaudeAPI(data) {
-            // Calculate BMI and calorie needs
+        function createPersonalizedPlan(data) {
+            // Calculate metrics
             const bmi = (data.weight / ((data.height/100) ** 2)).toFixed(1);
             const bmr = data.gender === 'male' 
                 ? 10 * data.weight + 6.25 * data.height - 5 * data.age + 5
@@ -645,110 +841,284 @@
             const activityMultiplier = data.workoutDays >= 5 ? 1.55 : data.workoutDays >= 3 ? 1.375 : 1.2;
             let tdee = Math.round(bmr * activityMultiplier);
             
-            // Adjust calories based on goal
             let targetCalories = tdee;
             if (data.goal === 'weight_loss') targetCalories = Math.round(tdee * 0.85);
             if (data.goal === 'muscle_gain') targetCalories = Math.round(tdee * 1.15);
             
-            const prompt = `You are a professional fitness trainer creating a member induction plan for a gym in Lahore, Pakistan.
-
-Member Profile:
-- Name: ${data.name}
-- Age: ${data.age}, Gender: ${data.gender}, Height: ${data.height}cm, Weight: ${data.weight}kg
-- BMI: ${bmi}
-- Fitness Level: ${data.experience}
-- Goal: ${data.goal}
-- Workout Days: ${data.workoutDays} days per week
-- Diet Preference: ${data.diet}
-- Medical Notes: ${data.medical || 'None'}
-- Additional Notes: ${data.notes || 'None'}
-
-Target Daily Calories: ${targetCalories} kcal
-
-Create a comprehensive 4-week induction plan with:
-
-1. WORKOUT PLAN (${data.workoutDays} days/week):
-   - Split: Upper/Lower or Push/Pull/Legs (based on experience and days)
-   - 4-6 exercises per day with sets x reps
-   - Include warm-up and cool-down
-   - Progressive overload strategy
-   - Consider medical conditions
-
-2. NUTRITION PLAN:
-   - Daily meal breakdown (5-6 meals)
-   - Pakistani/South Asian foods
-   - Macro breakdown (protein/carbs/fats)
-   - Specific food examples
-   - Pre/Post workout nutrition
-
-3. HYDRATION & SUPPLEMENTS:
-   - Water intake target
-   - Recommended supplements (if needed)
-
-4. PROGRESS TRACKING:
-   - Key metrics to track
-   - Check-in schedule
-
-Return ONLY a JSON object with this structure:
-{
-  "workoutPlan": [
-    {
-      "day": "Day 1 - Push",
-      "exercises": [
-        {"name": "Bench Press", "sets": 4, "reps": "8-10", "rest": "90s"},
-        ...
-      ]
-    },
-    ...
-  ],
-  "nutritionPlan": {
-    "calories": ${targetCalories},
-    "protein": X,
-    "carbs": Y,
-    "fats": Z,
-    "meals": [
-      {
-        "name": "Breakfast (7 AM)",
-        "foods": ["3 eggs scrambled", "2 parathas", "1 cup milk"],
-        "calories": X,
-        "protein": Y
-      },
-      ...
-    ]
-  },
-  "guidelines": {
-    "hydration": "X liters water per day",
-    "supplements": ["Whey protein", "..."],
-    "progressTracking": ["Weekly weight", "..."],
-    "tips": ["...", "..."]
-  }
-}`;
-
-            const response = await fetch("https://api.anthropic.com/v1/messages", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    model: "claude-sonnet-4-20250514",
-                    max_tokens: 4000,
-                    messages: [{
-                        role: "user",
-                        content: prompt
-                    }],
-                })
-            });
-
-            const result = await response.json();
-            const content = result.content[0].text;
+            const protein = Math.round(data.weight * 2);
+            const fats = Math.round(targetCalories * 0.25 / 9);
+            const carbs = Math.round((targetCalories - (protein * 4) - (fats * 9)) / 4);
             
-            // Extract JSON from response
-            const jsonMatch = content.match(/\{[\s\S]*\}/);
-            if (jsonMatch) {
-                return JSON.parse(jsonMatch[0]);
-            } else {
-                throw new Error('Could not parse plan from AI response');
+            // Generate workout plan
+            const workoutPlan = generateWorkoutPlan(data);
+            const nutritionPlan = generateNutritionPlan(data, targetCalories, protein, carbs, fats);
+            const guidelines = generateGuidelines(data);
+            
+            return {
+                workoutPlan,
+                nutritionPlan,
+                guidelines
+            };
+        }
+        
+        function generateWorkoutPlan(data) {
+            const workouts = [];
+            
+            if (data.workoutDays === 3 || data.workoutDays === 4) {
+                // Upper/Lower Split
+                workouts.push({
+                    day: "Day 1 - Upper Body Push",
+                    exercises: data.experience === 'beginner' ? [
+                        {name: "Push-ups (or Bench Press)", sets: 3, reps: "10-12", rest: "90s"},
+                        {name: "Dumbbell Shoulder Press", sets: 3, reps: "10-12", rest: "90s"},
+                        {name: "Incline Dumbbell Press", sets: 3, reps: "10-12", rest: "90s"},
+                        {name: "Tricep Dips (assisted)", sets: 3, reps: "8-10", rest: "60s"},
+                        {name: "Lateral Raises", sets: 3, reps: "12-15", rest: "60s"}
+                    ] : [
+                        {name: "Barbell Bench Press", sets: 4, reps: "8-10", rest: "90s"},
+                        {name: "Overhead Press", sets: 4, reps: "8-10", rest: "90s"},
+                        {name: "Incline Dumbbell Press", sets: 3, reps: "10-12", rest: "90s"},
+                        {name: "Cable Flyes", sets: 3, reps: "12-15", rest: "60s"},
+                        {name: "Lateral Raises", sets: 3, reps: "12-15", rest: "60s"},
+                        {name: "Tricep Pushdowns", sets: 3, reps: "12-15", rest: "60s"}
+                    ]
+                });
+                
+                workouts.push({
+                    day: "Day 2 - Lower Body",
+                    exercises: data.experience === 'beginner' ? [
+                        {name: "Bodyweight Squats (or Goblet Squats)", sets: 3, reps: "12-15", rest: "90s"},
+                        {name: "Lunges", sets: 3, reps: "10 each leg", rest: "90s"},
+                        {name: "Leg Press", sets: 3, reps: "12-15", rest: "90s"},
+                        {name: "Leg Curls", sets: 3, reps: "12-15", rest: "60s"},
+                        {name: "Calf Raises", sets: 3, reps: "15-20", rest: "60s"}
+                    ] : [
+                        {name: "Barbell Squats", sets: 4, reps: "8-10", rest: "120s"},
+                        {name: "Romanian Deadlifts", sets: 4, reps: "8-10", rest: "90s"},
+                        {name: "Leg Press", sets: 3, reps: "12-15", rest: "90s"},
+                        {name: "Leg Curls", sets: 3, reps: "12-15", rest: "60s"},
+                        {name: "Walking Lunges", sets: 3, reps: "12 each", rest: "60s"},
+                        {name: "Calf Raises", sets: 4, reps: "15-20", rest: "60s"}
+                    ]
+                });
+                
+                workouts.push({
+                    day: "Day 3 - Upper Body Pull",
+                    exercises: data.experience === 'beginner' ? [
+                        {name: "Lat Pulldowns", sets: 3, reps: "10-12", rest: "90s"},
+                        {name: "Seated Cable Rows", sets: 3, reps: "10-12", rest: "90s"},
+                        {name: "Dumbbell Rows", sets: 3, reps: "10-12", rest: "90s"},
+                        {name: "Face Pulls", sets: 3, reps: "15", rest: "60s"},
+                        {name: "Bicep Curls", sets: 3, reps: "12-15", rest: "60s"}
+                    ] : [
+                        {name: "Deadlifts", sets: 4, reps: "6-8", rest: "120s"},
+                        {name: "Pull-ups (or Lat Pulldowns)", sets: 4, reps: "8-10", rest: "90s"},
+                        {name: "Barbell Rows", sets: 4, reps: "8-10", rest: "90s"},
+                        {name: "Face Pulls", sets: 3, reps: "15", rest: "60s"},
+                        {name: "Barbell Curls", sets: 3, reps: "10-12", rest: "60s"},
+                        {name: "Hammer Curls", sets: 3, reps: "12-15", rest: "60s"}
+                    ]
+                });
+                
+                if (data.workoutDays === 4) {
+                    workouts.push({
+                        day: "Day 4 - Full Body / Core",
+                        exercises: [
+                            {name: "Front Squats", sets: 3, reps: "10-12", rest: "90s"},
+                            {name: "Dumbbell Bench Press", sets: 3, reps: "10-12", rest: "90s"},
+                            {name: "Cable Rows", sets: 3, reps: "12-15", rest: "60s"},
+                            {name: "Planks", sets: 3, reps: "60s hold", rest: "60s"},
+                            {name: "Russian Twists", sets: 3, reps: "20 total", rest: "60s"},
+                            {name: "Hanging Leg Raises", sets: 3, reps: "10-15", rest: "60s"}
+                        ]
+                    });
+                }
+            } else if (data.workoutDays >= 5) {
+                // Push/Pull/Legs Split
+                workouts.push({
+                    day: "Day 1 - Push (Chest, Shoulders, Triceps)",
+                    exercises: [
+                        {name: "Barbell Bench Press", sets: 4, reps: "8-10", rest: "90s"},
+                        {name: "Incline Dumbbell Press", sets: 3, reps: "10-12", rest: "90s"},
+                        {name: "Overhead Press", sets: 4, reps: "8-10", rest: "90s"},
+                        {name: "Lateral Raises", sets: 3, reps: "12-15", rest: "60s"},
+                        {name: "Tricep Dips", sets: 3, reps: "10-12", rest: "60s"},
+                        {name: "Cable Tricep Extensions", sets: 3, reps: "12-15", rest: "60s"}
+                    ]
+                });
+                
+                workouts.push({
+                    day: "Day 2 - Pull (Back, Biceps)",
+                    exercises: [
+                        {name: "Deadlifts", sets: 4, reps: "6-8", rest: "120s"},
+                        {name: "Pull-ups", sets: 4, reps: "8-10", rest: "90s"},
+                        {name: "Barbell Rows", sets: 4, reps: "8-10", rest: "90s"},
+                        {name: "Face Pulls", sets: 3, reps: "15", rest: "60s"},
+                        {name: "Barbell Curls", sets: 3, reps: "10-12", rest: "60s"},
+                        {name: "Hammer Curls", sets: 3, reps: "12-15", rest: "60s"}
+                    ]
+                });
+                
+                workouts.push({
+                    day: "Day 3 - Legs & Core",
+                    exercises: [
+                        {name: "Barbell Squats", sets: 4, reps: "8-10", rest: "120s"},
+                        {name: "Romanian Deadlifts", sets: 4, reps: "8-10", rest: "90s"},
+                        {name: "Leg Press", sets: 3, reps: "12-15", rest: "90s"},
+                        {name: "Leg Curls", sets: 3, reps: "12-15", rest: "60s"},
+                        {name: "Calf Raises", sets: 4, reps: "15-20", rest: "60s"},
+                        {name: "Planks", sets: 3, reps: "60s hold", rest: "60s"}
+                    ]
+                });
+                
+                // Repeat for 5-6 days
+                if (data.workoutDays === 6) {
+                    workouts.push({...workouts[0], day: "Day 4 - Push (Repeat)"});
+                    workouts.push({...workouts[1], day: "Day 5 - Pull (Repeat)"});
+                    workouts.push({...workouts[2], day: "Day 6 - Legs (Repeat)"});
+                } else if (data.workoutDays === 5) {
+                    workouts.push({...workouts[0], day: "Day 4 - Push (Repeat)"});
+                    workouts.push({...workouts[1], day: "Day 5 - Pull (Repeat)"});
+                }
             }
+            
+            return workouts;
+        }
+        
+        function generateNutritionPlan(data, calories, protein, carbs, fats) {
+            const meals = [];
+            
+            if (data.diet === 'vegetarian') {
+                meals.push({
+                    name: "Breakfast (7:00 AM)",
+                    foods: ["3 whole eggs + 2 egg whites (scrambled)", "2 parathas with butter", "1 cup milk", "1 banana"],
+                    calories: Math.round(calories * 0.25),
+                    protein: Math.round(protein * 0.25)
+                });
+                
+                meals.push({
+                    name: "Mid-Morning Snack (10:30 AM)",
+                    foods: ["Protein shake (whey/plant-based)", "Handful of almonds (30g)", "1 apple"],
+                    calories: Math.round(calories * 0.12),
+                    protein: Math.round(protein * 0.18)
+                });
+                
+                meals.push({
+                    name: "Lunch (1:30 PM)",
+                    foods: ["200g paneer curry", "2 cups rice or 3 rotis", "Mixed daal", "Salad", "1 cup yogurt"],
+                    calories: Math.round(calories * 0.28),
+                    protein: Math.round(protein * 0.25)
+                });
+                
+                meals.push({
+                    name: "Pre-Workout (4:30 PM)",
+                    foods: ["Banana with peanut butter", "Black coffee or green tea"],
+                    calories: Math.round(calories * 0.08),
+                    protein: Math.round(protein * 0.05)
+                });
+                
+                meals.push({
+                    name: "Post-Workout (6:30 PM)",
+                    foods: ["Protein shake (1.5 scoop)", "2 bananas or dates"],
+                    calories: Math.round(calories * 0.12),
+                    protein: Math.round(protein * 0.22)
+                });
+                
+                meals.push({
+                    name: "Dinner (9:00 PM)",
+                    foods: ["Paneer tikka or tofu curry", "2 rotis", "Palak or mixed vegetables", "Raita"],
+                    calories: Math.round(calories * 0.15),
+                    protein: Math.round(protein * 0.15)
+                });
+            } else {
+                // Regular diet
+                meals.push({
+                    name: "Breakfast (7:00 AM)",
+                    foods: ["4 whole eggs (scrambled/boiled)", "2 parathas with butter", "1 cup milk", "1 banana"],
+                    calories: Math.round(calories * 0.25),
+                    protein: Math.round(protein * 0.25)
+                });
+                
+                meals.push({
+                    name: "Mid-Morning Snack (10:30 AM)",
+                    foods: ["Protein shake (1 scoop whey)", "Handful of almonds (30g)", "1 apple or orange"],
+                    calories: Math.round(calories * 0.12),
+                    protein: Math.round(protein * 0.18)
+                });
+                
+                meals.push({
+                    name: "Lunch (1:30 PM)",
+                    foods: ["200g chicken breast or mutton", "2 cups rice or 3 rotis", "Mixed vegetables", "Salad", "1 cup yogurt"],
+                    calories: Math.round(calories * 0.28),
+                    protein: Math.round(protein * 0.25)
+                });
+                
+                meals.push({
+                    name: "Pre-Workout (4:30 PM)",
+                    foods: ["Banana with peanut butter", "Black coffee"],
+                    calories: Math.round(calories * 0.08),
+                    protein: Math.round(protein * 0.05)
+                });
+                
+                meals.push({
+                    name: "Post-Workout (6:30 PM)",
+                    foods: ["Protein shake (1.5 scoop whey)", "2 bananas or 4-5 dates"],
+                    calories: Math.round(calories * 0.12),
+                    protein: Math.round(protein * 0.22)
+                });
+                
+                meals.push({
+                    name: "Dinner (9:00 PM)",
+                    foods: ["150g grilled chicken/fish", "2 rotis", "Vegetable curry", "Salad"],
+                    calories: Math.round(calories * 0.15),
+                    protein: Math.round(protein * 0.15)
+                });
+            }
+            
+            return {
+                calories,
+                protein,
+                carbs,
+                fats,
+                meals
+            };
+        }
+        
+        function generateGuidelines(data) {
+            const hydration = data.goal === 'weight_loss' ? "3-4 liters" : "3-3.5 liters";
+            
+            const supplements = ["Whey Protein (post-workout)"];
+            if (data.goal === 'muscle_gain') {
+                supplements.push("Creatine Monohydrate (5g daily)");
+            }
+            supplements.push("Multivitamin (daily)");
+            supplements.push("Fish Oil / Omega-3 (optional)");
+            
+            const progressTracking = [
+                "Weigh yourself every Monday morning (empty stomach)",
+                "Take body measurements weekly (chest, waist, arms, thighs)",
+                "Track workout weights - aim to increase by 2.5-5kg every 2 weeks",
+                "Take progress photos monthly (front, side, back)"
+            ];
+            
+            const tips = [
+                "Sleep 7-8 hours minimum for recovery",
+                "First 2 weeks: Focus on perfect form, not heavy weights",
+                "Consistency beats perfection - stick to the plan 80% of the time",
+                "Stay hydrated throughout the day, not just during workouts",
+                "Check-in with your trainer every 2 weeks to adjust the plan"
+            ];
+            
+            if (data.medical) {
+                tips.push("IMPORTANT: Consult your trainer about modifications for: " + data.medical);
+            }
+            
+            return {
+                hydration: hydration + " water per day",
+                supplements,
+                progressTracking,
+                tips
+            };
         }
         
         function displayPlan(plan) {
@@ -757,81 +1127,118 @@ Return ONLY a JSON object with this structure:
             let html = `
                 <div class="success-message">
                     <h3>✅ Personalized Plan Created!</h3>
-                    <p>Plan for ${memberData.name} • ${memberData.workoutDays} days/week • ${memberData.goal.replace('_', ' ')}</p>
+                    <p>4-Week Program for ${memberData.name} • ${memberData.workoutDays} days/week • ${memberData.goal.replace('_', ' ')} • BMI: ${memberData.bmi}</p>
+                    <p style="margin-top: 8px; font-size: 0.95rem; opacity: 0.95;">Created by: <strong>${memberData.trainerName}</strong></p>
                 </div>
                 
-                <div class="plan-section">
+                <button class="edit-mode-toggle" onclick="toggleEditMode()">
+                    <span id="editModeIcon">✏️</span>
+                    <span id="editModeText">Enable Edit Mode</span>
+                </button>
+                
+                <div class="edit-controls">
+                    <p style="margin: 0; color: var(--secondary); font-weight: 600;">
+                        📝 Edit Mode Active: Click on any exercise, meal, or text to modify. Changes are saved automatically.
+                    </p>
+                </div>
+                
+                <div class="plan-section" id="workoutSection">
                     <h2 class="plan-header">💪 4-Week Workout Plan</h2>
+                    <p style="margin-bottom: 20px; color: #666;"><strong>Instructions:</strong> Warm up for 5-10 minutes before each workout. Rest 1-2 minutes between sets. Cool down and stretch for 5-10 minutes after.</p>
             `;
             
-            // Workout Days
-            plan.workoutPlan.forEach(day => {
+            plan.workoutPlan.forEach((day, dayIdx) => {
                 html += `
-                    <div class="workout-day">
-                        <h4>${day.day}</h4>
-                        <ul class="exercise-list">
+                    <div class="workout-day" data-day-index="${dayIdx}">
+                        <h4 contenteditable="false" class="editable-field" data-field="day-title-${dayIdx}">${day.day}</h4>
+                        <ul class="exercise-list" id="exercise-list-${dayIdx}">
                 `;
                 
-                day.exercises.forEach(ex => {
+                day.exercises.forEach((ex, exIdx) => {
                     html += `
-                        <li>
-                            <span><strong>${ex.name}</strong></span>
-                            <span>${ex.sets} sets × ${ex.reps} reps</span>
+                        <li data-exercise-index="${exIdx}">
+                            <span contenteditable="false" class="editable-field" data-field="exercise-name-${dayIdx}-${exIdx}"><strong>${ex.name}</strong></span>
+                            <span contenteditable="false" class="editable-field" data-field="exercise-sets-${dayIdx}-${exIdx}">${ex.sets} sets × ${ex.reps}</span>
                         </li>
                     `;
                 });
                 
                 html += `
                         </ul>
+                        <div class="edit-controls">
+                            <button class="add-exercise-btn" onclick="addExercise(${dayIdx})">+ Add Exercise</button>
+                        </div>
                     </div>
                 `;
             });
             
             html += `</div>`;
             
-            // Nutrition Plan
             html += `
-                <div class="plan-section">
+                <div class="plan-section" id="nutritionSection">
                     <h2 class="plan-header">🍽️ Daily Nutrition Plan</h2>
                     
                     <div class="nutrition-info">
                         <div class="macro">
-                            <div class="macro-value">${plan.nutritionPlan.calories}</div>
+                            <div class="macro-value editable-field" contenteditable="false" data-field="calories" id="calories-value">${plan.nutritionPlan.calories}</div>
                             <div class="macro-label">Calories</div>
                         </div>
                         <div class="macro">
-                            <div class="macro-value">${plan.nutritionPlan.protein}g</div>
+                            <div class="macro-value editable-field" contenteditable="false" data-field="protein" id="protein-value">${plan.nutritionPlan.protein}g</div>
                             <div class="macro-label">Protein</div>
                         </div>
                         <div class="macro">
-                            <div class="macro-value">${plan.nutritionPlan.carbs}g</div>
+                            <div class="macro-value editable-field" contenteditable="false" data-field="carbs" id="carbs-value">${plan.nutritionPlan.carbs}g</div>
                             <div class="macro-label">Carbs</div>
                         </div>
                         <div class="macro">
-                            <div class="macro-value">${plan.nutritionPlan.fats}g</div>
+                            <div class="macro-value editable-field" contenteditable="false" data-field="fats" id="fats-value">${plan.nutritionPlan.fats}g</div>
                             <div class="macro-label">Fats</div>
                         </div>
                     </div>
                     
-                    <div class="meal-plan">
+                    <div class="macro-chart">
+                        <h4>📊 Macro Distribution</h4>
+                        <div id="macroChartBars"></div>
+                        <div class="macro-legend">
+                            <div class="macro-legend-item">
+                                <div class="macro-legend-color" style="background: linear-gradient(135deg, #FF6B35 0%, #FF8C61 100%);"></div>
+                                <span><strong>Protein</strong> (4 cal/g)</span>
+                            </div>
+                            <div class="macro-legend-item">
+                                <div class="macro-legend-color" style="background: linear-gradient(135deg, #667eea 0%, #8a9df7 100%);"></div>
+                                <span><strong>Carbs</strong> (4 cal/g)</span>
+                            </div>
+                            <div class="macro-legend-item">
+                                <div class="macro-legend-color" style="background: linear-gradient(135deg, #F7B801 0%, #f9c74f 100%);"></div>
+                                <span><strong>Fats</strong> (9 cal/g)</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="meal-plan" id="mealPlan">
             `;
             
-            plan.nutritionPlan.meals.forEach(meal => {
+            plan.nutritionPlan.meals.forEach((meal, mealIdx) => {
                 html += `
-                    <div class="meal">
-                        <h4>${meal.name}</h4>
-                        <ul>
+                    <div class="meal" data-meal-index="${mealIdx}">
+                        <h4 contenteditable="false" class="editable-field" data-field="meal-name-${mealIdx}">${meal.name}</h4>
+                        <ul id="meal-foods-${mealIdx}">
                 `;
                 
-                meal.foods.forEach(food => {
-                    html += `<li>• ${food}</li>`;
+                meal.foods.forEach((food, foodIdx) => {
+                    html += `<li contenteditable="false" class="editable-field" data-field="food-${mealIdx}-${foodIdx}">• ${food}</li>`;
                 });
                 
                 html += `
                         </ul>
                         <p style="margin-top: 10px; color: #666; font-size: 0.85rem;">
-                            ${meal.calories} cal • ${meal.protein}g protein
+                            <span contenteditable="false" class="editable-field" data-field="meal-calories-${mealIdx}">~${meal.calories} cal</span> • 
+                            <span contenteditable="false" class="editable-field" data-field="meal-protein-${mealIdx}">${meal.protein}g protein</span>
                         </p>
+                        <div class="edit-controls">
+                            <button class="add-exercise-btn" onclick="addFood(${mealIdx})">+ Add Food</button>
+                        </div>
                     </div>
                 `;
             });
@@ -841,7 +1248,6 @@ Return ONLY a JSON object with this structure:
                 </div>
             `;
             
-            // Guidelines
             html += `
                 <div class="plan-section">
                     <h2 class="plan-header">📋 Important Guidelines</h2>
@@ -849,38 +1255,43 @@ Return ONLY a JSON object with this structure:
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
                         <div>
                             <h4 style="color: var(--primary); margin-bottom: 10px;">💧 Hydration</h4>
-                            <p>${plan.guidelines.hydration}</p>
+                            <p contenteditable="false" class="editable-field" data-field="hydration">${plan.guidelines.hydration}</p>
                         </div>
                         
                         <div>
                             <h4 style="color: var(--primary); margin-bottom: 10px;">💊 Supplements</h4>
-                            <ul style="padding-left: 20px;">
-                                ${plan.guidelines.supplements.map(s => `<li>${s}</li>`).join('')}
+                            <ul style="padding-left: 20px;" id="supplementsList">
+                                ${plan.guidelines.supplements.map((s, idx) => `<li contenteditable="false" class="editable-field" data-field="supplement-${idx}">${s}</li>`).join('')}
                             </ul>
                         </div>
                     </div>
                     
                     <div style="margin-top: 20px;">
                         <h4 style="color: var(--primary); margin-bottom: 10px;">📊 Progress Tracking</h4>
-                        <ul style="padding-left: 20px;">
-                            ${plan.guidelines.progressTracking.map(t => `<li>${t}</li>`).join('')}
+                        <ul style="padding-left: 20px;" id="trackingList">
+                            ${plan.guidelines.progressTracking.map((t, idx) => `<li contenteditable="false" class="editable-field" data-field="tracking-${idx}">${t}</li>`).join('')}
                         </ul>
                     </div>
                     
                     <div style="margin-top: 20px; background: #fff3cd; padding: 15px; border-radius: 8px; border-left: 4px solid var(--accent);">
                         <h4 style="color: var(--dark); margin-bottom: 10px;">💡 Pro Tips</h4>
-                        <ul style="padding-left: 20px;">
-                            ${plan.guidelines.tips.map(t => `<li>${t}</li>`).join('')}
+                        <ul style="padding-left: 20px;" id="tipsList">
+                            ${plan.guidelines.tips.map((t, idx) => `<li contenteditable="false" class="editable-field" data-field="tip-${idx}">${t}</li>`).join('')}
                         </ul>
+                    </div>
+                    
+                    <div style="margin-top: 25px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; border-radius: 10px; color: white; text-align: center;">
+                        <h4 style="margin-bottom: 10px; font-size: 1.2rem;">👨‍🏫 Your Personal Trainer</h4>
+                        <p style="font-size: 1.5rem; font-weight: 700; margin-bottom: 5px;">${memberData.trainerName}</p>
+                        <p style="opacity: 0.9; font-size: 0.95rem;">Questions? Need adjustments? Check-in every 2 weeks!</p>
                     </div>
                 </div>
             `;
             
-            // Action Buttons
             html += `
                 <div class="button-group" style="margin-top: 30px;">
-                    <button class="btn btn-secondary" onclick="downloadPlan()">Download PDF</button>
-                    <button class="btn btn-primary" onclick="sendToMember()">Send to Member</button>
+                    <button class="btn btn-secondary" onclick="printPlan()">Print / Save PDF</button>
+                    <button class="btn btn-primary" onclick="sendToMember()">Send to WhatsApp</button>
                 </div>
                 
                 <div style="text-align: center; margin-top: 20px;">
@@ -891,18 +1302,167 @@ Return ONLY a JSON object with this structure:
             output.innerHTML = html;
             document.getElementById('loading').classList.add('hidden');
             output.classList.remove('hidden');
+            
+            // Update macro chart
+            updateMacroChart(plan.nutritionPlan.protein, plan.nutritionPlan.carbs, plan.nutritionPlan.fats);
         }
         
-        function downloadPlan() {
-            alert('PDF download feature: Connect to your backend/PDF generator service');
-            // In production: Generate PDF and download
+        function updateMacroChart(protein, carbs, fats) {
+            // Remove 'g' suffix if present
+            protein = parseInt(String(protein).replace('g', ''));
+            carbs = parseInt(String(carbs).replace('g', ''));
+            fats = parseInt(String(fats).replace('g', ''));
+            
+            // Calculate calories from each macro
+            const proteinCal = protein * 4;
+            const carbsCal = carbs * 4;
+            const fatsCal = fats * 9;
+            const totalCal = proteinCal + carbsCal + fatsCal;
+            
+            // Calculate percentages
+            const proteinPct = ((proteinCal / totalCal) * 100).toFixed(1);
+            const carbsPct = ((carbsCal / totalCal) * 100).toFixed(1);
+            const fatsPct = ((fatsCal / totalCal) * 100).toFixed(1);
+            
+            // Build chart bars
+            const chartHTML = `
+                <div class="macro-bar-container">
+                    <div class="macro-bar-label">
+                        <span>Protein: ${protein}g</span>
+                        <span>${proteinPct}%</span>
+                    </div>
+                    <div class="macro-bar">
+                        <div class="macro-bar-fill protein" style="width: ${proteinPct}%">
+                            ${proteinPct}%
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="macro-bar-container">
+                    <div class="macro-bar-label">
+                        <span>Carbs: ${carbs}g</span>
+                        <span>${carbsPct}%</span>
+                    </div>
+                    <div class="macro-bar">
+                        <div class="macro-bar-fill carbs" style="width: ${carbsPct}%">
+                            ${carbsPct}%
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="macro-bar-container">
+                    <div class="macro-bar-label">
+                        <span>Fats: ${fats}g</span>
+                        <span>${fatsPct}%</span>
+                    </div>
+                    <div class="macro-bar">
+                        <div class="macro-bar-fill fats" style="width: ${fatsPct}%">
+                            ${fatsPct}%
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            const chartContainer = document.getElementById('macroChartBars');
+            if (chartContainer) {
+                chartContainer.innerHTML = chartHTML;
+            }
+        }
+        
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const icon = document.getElementById('editModeIcon');
+            const text = document.getElementById('editModeText');
+            const editables = document.querySelectorAll('.editable-field');
+            const planOutput = document.getElementById('planOutput');
+            
+            if (isEditMode) {
+                icon.textContent = '💾';
+                text.textContent = 'Save & Lock Plan';
+                planOutput.classList.add('edit-mode');
+                editables.forEach(el => {
+                    el.contentEditable = 'true';
+                    el.style.outline = 'none';
+                });
+            } else {
+                icon.textContent = '✏️';
+                text.textContent = 'Enable Edit Mode';
+                planOutput.classList.remove('edit-mode');
+                editables.forEach(el => {
+                    el.contentEditable = 'false';
+                });
+                
+                // Update macro chart with potentially edited values
+                const proteinEl = document.getElementById('protein-value');
+                const carbsEl = document.getElementById('carbs-value');
+                const fatsEl = document.getElementById('fats-value');
+                
+                if (proteinEl && carbsEl && fatsEl) {
+                    updateMacroChart(
+                        proteinEl.textContent,
+                        carbsEl.textContent,
+                        fatsEl.textContent
+                    );
+                }
+                
+                alert('✅ Changes saved! Plan is now locked.');
+            }
+        }
+        
+        function addExercise(dayIdx) {
+            if (!isEditMode) {
+                alert('Please enable Edit Mode first');
+                return;
+            }
+            
+            const exerciseName = prompt('Exercise name:');
+            if (!exerciseName) return;
+            
+            const sets = prompt('Number of sets:', '3');
+            const reps = prompt('Reps or time:', '10-12');
+            
+            const list = document.getElementById(`exercise-list-${dayIdx}`);
+            const exerciseCount = list.children.length;
+            
+            const li = document.createElement('li');
+            li.setAttribute('data-exercise-index', exerciseCount);
+            li.innerHTML = `
+                <span contenteditable="true" class="editable-field" data-field="exercise-name-${dayIdx}-${exerciseCount}"><strong>${exerciseName}</strong></span>
+                <span contenteditable="true" class="editable-field" data-field="exercise-sets-${dayIdx}-${exerciseCount}">${sets} sets × ${reps}</span>
+            `;
+            list.appendChild(li);
+        }
+        
+        function addFood(mealIdx) {
+            if (!isEditMode) {
+                alert('Please enable Edit Mode first');
+                return;
+            }
+            
+            const food = prompt('Food item:');
+            if (!food) return;
+            
+            const list = document.getElementById(`meal-foods-${mealIdx}`);
+            const foodCount = list.children.length;
+            
+            const li = document.createElement('li');
+            li.className = 'editable-field';
+            li.contentEditable = 'true';
+            li.setAttribute('data-field', `food-${mealIdx}-${foodCount}`);
+            li.textContent = `• ${food}`;
+            list.appendChild(li);
+        }
+        
+        function printPlan() {
+            window.print();
         }
         
         function sendToMember() {
-            const phone = prompt('Enter member WhatsApp number (92XXXXXXXXXX):');
+            const phone = prompt('Enter member WhatsApp number (923XXXXXXXXX):');
             if (phone) {
-                alert(`Plan will be sent to +${phone} via WhatsApp\\n\\nConnect this to your WhatsApp Business API`);
-                // In production: Send via WhatsApp API
+                const message = `Hi ${memberData.name}! Your personalized ${memberData.workoutDays}-day fitness plan is ready. Check your email or visit the gym to get your complete workout and nutrition guide. Let's achieve your ${memberData.goal.replace('_', ' ')} goal together! 💪`;
+                const whatsappURL = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+                window.open(whatsappURL, '_blank');
             }
         }
     </script>
